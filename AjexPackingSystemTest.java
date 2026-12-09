@@ -125,4 +125,43 @@ public class AjexPackingSystemTest {
 
         assertEquals("Stock not available", system.createDeliveryRequest(1));
     }
+    
+    @Test
+    public void testDeliverRequestSuccess() {
+        AjexPackingSystem system = new AjexPackingSystem();   
+        system.submitPackagingRequest("Box", "Small", 5);   
+        system.createDeliveryRequest(1);
+   
+        String result = system.deliverRequest(1);
+    
+        assertEquals("Request delivered successfully", result);    
+        assertEquals("Delivered", system.trackRequest(1));   
+        assertEquals("Delivered", system.deliveries.get(0)[2]);
+    }
+
+    @Test
+    public void testDeliverRequestNotFound() {   
+        AjexPackingSystem system = new AjexPackingSystem();   
+        assertEquals("Request not found", system.deliverRequest(999));
+    }
+
+    @Test
+    public void testDeliverPendingRequest() {  
+        AjexPackingSystem system = new AjexPackingSystem();   
+        system.submitPackagingRequest("Box", "Small", 5);
+  
+        assertEquals("Request is not in progress", system.deliverRequest(1));  
+        assertEquals("Pending", system.trackRequest(1));
+    }
+
+    @Test
+    public void testDeliverRequestTwice() { 
+        AjexPackingSystem system = new AjexPackingSystem();  
+        system.submitPackagingRequest("Box", "Small", 5);
+        system.createDeliveryRequest(1); 
+        system.deliverRequest(1);
+  
+        assertEquals("Request is not in progress", system.deliverRequest(1));   
+        assertEquals("Delivered", system.trackRequest(1));
+    }
 }
