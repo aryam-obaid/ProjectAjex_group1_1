@@ -51,6 +51,7 @@ public class AjexPackingSystem {
             System.out.println("1. Submit Packaging Request");
             System.out.println("2. Track Request");
             System.out.println("3. Create Delivery Request (Main Company)");
+            System.out.println("4. Deliver Request (Main Company)");
             System.out.println("0. Exit");
             System.out.print("Enter your choice: ");
 
@@ -113,6 +114,15 @@ public class AjexPackingSystem {
                     String result = system.createDeliveryRequest(requestID);
                     System.out.println(result);
                 }
+            
+            } else if (choice == 4) {
+    
+                System.out.print("Enter request ID to deliver: ");
+                int requestID = input.nextInt();
+                input.nextLine();
+  
+                String result = system.deliverRequest(requestID); 
+                System.out.println(result);    
 
             } else if (choice == 0) {
 
@@ -240,5 +250,33 @@ public class AjexPackingSystem {
 
         System.out.println("Confirmation: Delivery ID " + deliveryID
                 + " created for request ID " + requestID);
+    }
+    // Deliver Request
+
+    public String deliverRequest(int requestID) {
+
+        for (String[] request : requests) {
+
+            if (Integer.parseInt(request[0]) == requestID) {           
+                if (!request[4].equals("In Progress")) {             
+                    return "Request is not in progress";                          
+                }
+            
+                for (String[] delivery : deliveries) {           
+                    
+                    if (Integer.parseInt(delivery[1]) == requestID) {                
+                        
+                        delivery[2] = "Delivered";                   
+                        request[4] = "Delivered";
+                   
+                        return "Request delivered successfully";                
+                    }            
+                }
+            
+                return "Delivery request not found";      
+            }  
+        }
+   
+        return "Request not found";
     }
 }
